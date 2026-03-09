@@ -1,22 +1,27 @@
+
+
 :root {
   --accent: #5ba7c1;
 }
 
 /* ============================= */
-/* SECTION */
+/* SECTION STYLING */
 /* ============================= */
-
 .tech-section {
-  padding: 80px 20px;
+  padding: 2rem 2rem;
   text-align: center;
   perspective: 1000px;
+  background: #0a0a0a;
+  color: #ffffff;
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 700;
-  margin-bottom: 60px;
-  color: rgb(235, 223, 223);
+  margin-bottom: 2rem;
+  color: #ebdfdf;
+  text-align: center;
+  position: relative;
 }
 
 .section-title::after {
@@ -29,157 +34,103 @@
   border-radius: 5px;
 }
 
-/* Category */
+/* CATEGORY */
 .tech-category {
-  margin-bottom: 60px;
+  margin-bottom: 2rem;
 }
 
 .tech-category h3 {
-  font-size: 1.4=rem;
-  margin-bottom: 30px;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
   color: var(--accent);
   font-weight: 500;
+  letter-spacing: 1px;
+  position: relative;
 }
 
-/* Layout */
+/* TECH ROW LAYOUT */
 .tech-row {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 50px;
+  gap: 1.5rem;
+  justify-content: center;
 }
 
 /* ============================= */
-/* SMALLER GLOW CIRCLE STYLE */
+/* PEBBLE ICONS */
 /* ============================= */
-
 .tech-row img {
-  width: 55px;
-  height: 55px;
-  padding: 8px;               /* smaller circle */
-  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  padding: 6px;
 
-  background: radial-gradient(circle, rgba(0,191,255,0.25) 0%, transparent 60%);
-  box-shadow: 0 0 15px rgba(0,191,255,0.35);
+  /* Pebble shape */
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
 
-  transition: 
-    transform 0.4s ease,
-    filter 0.4s ease,
-    box-shadow 0.4s ease,
-    background 0.4s ease;
+  background: radial-gradient(circle, rgba(227, 212, 167, 0.395) 0%, transparent 50%);
+  box-shadow: 0 0 10px rgba(162, 163, 152, 0.623);
 
-  animation: float 4s ease-in-out infinite, pulseGlow 2.5s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  /* Floating animation */
+  animation: floatSmooth 4s ease-in-out infinite alternate;
   transform-style: preserve-3d;
+
+  /* Random rotation for each icon (adjust in JS if needed) */
+  rotate: calc(var(--i, 0) * 10deg);
 }
 
-/* Hover Effect */
+/* FLOATING ANIMATION */
+@keyframes floatSmooth {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* HOVER EFFECT */
 .tech-row img:hover {
-  transform: scale(1.25) rotateY(12deg);
-  filter: brightness(1.2);
-
-  background: radial-gradient(circle, rgba(0,191,255,0.45) 0%, transparent 60%);
-  box-shadow:
-    0 0 25px rgba(0,191,255,0.8),
-    0 0 50px rgba(0,191,255,0.6);
-
-  cursor: pointer;
+  transform: translateY(-5px) scale(1.15) rotate(2deg);
+  box-shadow: 0 0 25px rgba(91, 167, 193, 0.6);
 }
 
-/* Smooth Floating */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-/* Glow Pulse */
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 15px rgba(0,191,255,0.35); }
-  50% { box-shadow: 0 0 30px rgba(0,191,255,0.7); }
-}
-
-/* Stagger */
+/* STAGGER ANIMATION DELAYS */
 .tech-row img:nth-child(odd) {
-  animation-delay: 0.4s;
+  animation-delay: 0s;
 }
-
 .tech-row img:nth-child(even) {
-  animation-delay: 0.8s;
+  animation-delay: 0.3s;
 }
 
 /* ============================= */
-/* RESPONSIVE */
+/* RESPONSIVE ADJUSTMENTS */
 /* ============================= */
-
 @media (max-width: 768px) {
   .section-title {
-    font-size: 2rem;
+    font-size: 1.6rem;
+  }
+
+  .tech-category h3 {
+    font-size: 1rem;
+    font-weight: 400;
   }
 
   .tech-row img {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
   }
 }
 
 @media (max-width: 480px) {
-  .tech-row img {
-    width: 45px;
-    height: 45px;
+  .section-title {
+    font-size: 1.3rem;
   }
-}
 
-
-
-.tech-section {
-  padding: 2rem 2rem;
-  background: #0a0a0a;
-  color: white;
-}
-
-.section-title {
-  font-size: 0.5rem;
-  margin-bottom: 1.0rem;
-  text-align: center;
-}
-
-.tech-category {
-  margin-bottom: 1.5rem;
-}
-
-.tech-category h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.tech-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem; /* Gap between icons (adjust as needed) */
-  justify-content: center;
-}
-
-.tech-row img {
-  width: 43px;      /* Set icon size */
-  height: 43px;     /* Maintain square shape */
-  object-fit: contain;
-  transition: transform 0.3s;
-  border-radius: 35%; /* Optional: makes them circular bubbles */
-}
-
-.tech-row img:hover {
-  transform: scale(1.5); /* Slight hover effect */
-}
-.tech-category h3 {
-  font-size: 1.0rem;
-  font-weight: 200;
-  margin-bottom: 20px;
-  color: var(--accent);
-  letter-spacing: 1px;
-  position: relative;
-}
-@media (max-width: 768px) {
   .tech-category h3 {
-    font-size: 1.2rem;
-    font-weight: 100;
+    font-size: 0.9rem;
+  }
+
+  .tech-row img {
+    width: 35px;
+    height: 35px;
   }
 }

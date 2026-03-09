@@ -66,7 +66,7 @@ export default function Contact() {
 
       <motion.p className="contact-text" variants={fadeUp}>
         Code doing weird stuff? Dataset behaving like it has attitude?
-        Inbox always open.
+        Inbox always open… emergencies only, no small talk.
       </motion.p>
 
       {/* Contact Form */}
@@ -116,6 +116,8 @@ export default function Contact() {
           rel="noopener noreferrer"
           className="github"
           variants={fadeUp}
+          whileHover={{ scale: 1.25, rotate: 5 }}
+          whileTap={{ scale: 0.9 }}
         >
           <FaGithub />
         </motion.a>
@@ -126,6 +128,8 @@ export default function Contact() {
           rel="noopener noreferrer"
           className="linkedin"
           variants={fadeUp}
+          whileHover={{ scale: 1.25, rotate: -5 }}
+          whileTap={{ scale: 0.9 }}
         >
           <FaLinkedin />
         </motion.a>
@@ -134,6 +138,8 @@ export default function Contact() {
           href="mailto:dhanushk9972@gmail.com"
           className="gmail"
           variants={fadeUp}
+          whileHover={{ scale: 1.25 }}
+          whileTap={{ scale: 0.9 }}
         >
           <FaEnvelope />
         </motion.a>
@@ -144,6 +150,8 @@ export default function Contact() {
           rel="noopener noreferrer"
           className="twitter"
           variants={fadeUp}
+          whileHover={{ scale: 1.25, rotate: 5 }}
+          whileTap={{ scale: 0.9 }}
         >
           <FaXTwitter />
         </motion.a>

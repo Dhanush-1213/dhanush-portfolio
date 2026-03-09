@@ -1,8 +1,44 @@
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
+import { useEffect, useState } from "react";
 import "./Hero.css";
 
 export default function Hero() {
+
+  const [showScroll, setShowScroll] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+      setShowScroll(window.innerWidth <= 768);
+    };
+
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  useEffect(() => {
+
+    const contact = document.querySelector("#contact");
+    if (!contact) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (isMobile) {
+          setShowScroll(!entry.isIntersecting);
+        }
+      },
+      { threshold: 0.4 }
+    );
+
+    observer.observe(contact);
+
+    return () => observer.disconnect();
+
+  }, [isMobile]);
 
   const containerVariants = {
     hidden: {},
@@ -60,6 +96,11 @@ export default function Hero() {
             System.out.println("Hello, World!");
           </motion.p>
 
+          {/* MOBILE TAGLINE */}
+          <motion.p className="hero-powered" variants={fadeInUp}>
+            Just me, dark mode, and bad decisions.
+          </motion.p>
+
           <motion.h1 className="hero-title" variants={fadeInUp}>
             Hey there, I'm <span className="accent">Dhanush</span>.
           </motion.h1>
@@ -93,7 +134,6 @@ export default function Hero() {
             <div>“What if…” → “It’s Live.”</div>
           </motion.div>
 
-          {/* TAGLINE */}
           <motion.p className="hero-tagline" variants={fadeInUp}>
             If it involves logic, neural nets, or a 2:00 AM existential crisis —
             <br className="mobile-break" />
@@ -130,6 +170,21 @@ export default function Hero() {
         </motion.div>
 
       </motion.div>
+
+      {/* SCROLL INDICATOR */}
+      {showScroll && isMobile && (
+        <motion.div
+          className="scroll-indicator"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.7, y: [0, 8, 0] }}
+          transition={{
+            duration: 1.8,
+            repeat: Infinity
+          }}
+        >
+          ↓ Scroll
+        </motion.div>
+      )}
 
     </motion.section>
   );

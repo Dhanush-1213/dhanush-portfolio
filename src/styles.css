@@ -1,0 +1,179 @@
+/* ===== GLOBAL RESET ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ===== BODY ===== */
+
+body {
+  background: radial-gradient(circle at top left, #0f2027, #0f0f0f);
+  color: white;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Glow effect */
+body::before {
+  content: "";
+  position: fixed;
+  width: 600px;
+  height: 600px;
+  background: #00f7ff;
+  filter: blur(200px);
+  opacity: 0.1;
+  top: -100px;
+  left: -100px;
+  z-index: -1;
+}
+
+/* ===== SECTIONS ===== */
+
+section {
+  min-height: 100vh;
+  padding: 120px 10% 80px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ===== TYPOGRAPHY ===== */
+
+h1 {
+  font-size: 3.5rem;
+  line-height: 1.2;
+}
+
+p {
+  margin-top: 20px;
+  font-size: 1.1rem;
+  color: #ccc;
+  max-width: 800px;
+  line-height: 1.6;
+}
+
+.highlight {
+  color: #00f7ff;
+}
+
+/* ===== HERO PREMIUM ===== */
+
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #00f7ff, #00ffcc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.typing-text {
+  display: block;
+  font-size: 1.5rem;
+  margin-top: 15px;
+  color: #00f7ff;
+  font-weight: 500;
+}
+
+/* ===== BUTTON (FINAL CLEAN VERSION) ===== */
+
+.button {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 40px;
+  padding: 14px 30px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #00f7ff, #00ffcc);
+  color: black;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00f7ff;
+}
+
+/* ===== NAVBAR ===== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: rgba(15, 15, 15, 0.7);
+  z-index: 1000;
+}
+
+.navbar .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #00f7ff;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #00f7ff;
+}
+
+.navbar .active {
+  color: #00f7ff;
+}
+/* ===== HERO SECTION CLEAN SPACING ===== */
+
+.hero-content {
+  max-width: 900px;
+}
+
+/* Title */
+.hero-title {
+  font-size: 4rem;
+  line-height: 1.2;
+  margin-bottom: 20px;   /* Space below name */
+}
+
+/* Typewriter Role */
+.hero-subtitle {
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #00f7ff;
+  margin-bottom: 40px;   /* 🔥 THIS creates the gap before AI & ML line */
+  min-height: 40px;      /* Prevent layout jump while typing */
+}
+
+/* Paragraph */
+.hero-text {
+  font-size: 1.1rem;
+  color: #ccc;
+  max-width: 800px;
+  line-height: 1.8;
+  margin-top: 0;         /* Remove global p spacing conflict */
+}
+
+/* Optional: smoother text spacing */
+.hero-text span {
+  display: inline-block;
+  margin-top: 10px;
+}

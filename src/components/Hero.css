@@ -1,13 +1,13 @@
+
 /* ===== HERO SECTION ===== */
+
 .hero-section {
   min-height: 100vh;
   display: flex;
   align-items: center;
-  background: #0a0a0a;
   color: #ffffff;
   padding: 0 8%;
 }
-
 /* Main Container */
 .hero-container {
   width: 100%;
@@ -45,7 +45,7 @@
   margin: 1rem 0;
   line-height: 1.6;
   font-weight: 400;
-  color: #4ac741;
+  color: #becc23;
   letter-spacing: 0.8px;
 }
 
@@ -187,21 +187,37 @@
     color: #1bdbdf;
   }
 
-  /* Subtitle + TypeAnimation */
-  .hero-subtitle {
-    font-size: 1.9rem; /* smaller */
-    line-height: 1.4;
-    color: #f9cb14;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
+ /* Subtitle + TypeAnimation */
 
-  .hero-subtitle span.static-text {
-    margin-bottom: 0.5rem; /* spacing between "I build" and typewriter */
-  }
+.hero-subtitle {
+  font-size: 1.9rem;
+  line-height: 1.4;
+  color: #f9cb14;
 
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;   /* horizontal center */
+  justify-content: center;
+
+  text-align: center;    /* center text properly */
+
+  gap: 6px;              /* space between lines */
+}
+
+/* "I build" text */
+
+.hero-subtitle .static-text {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* typing animation line */
+
+.hero-subtitle .type-text {
+  font-weight: 600;
+}
   /* Hero energy section */
   .hero-energy {
     font-size: 1.2rem;
@@ -298,4 +314,34 @@
   background: linear-gradient(90deg,#3090e4,#ffffff);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+/* Hide by default (desktop) */
+.mobile-only {
+  display: none;
+}
+
+/* SCROLL INDICATOR */
+
+.scroll-indicator{
+  position:absolute;
+  bottom:30px;
+  left:10%;
+  transform:translateX(-50%);
+  font-size:14px;
+  opacity:0.6;
+  letter-spacing:1px;
+}
+.hero-powered{
+  display:none;
+}
+
+@media (max-width:768px){
+
+  .hero-powered{
+    display:block;
+    font-size:12px;
+    opacity:0.6;
+    margin-bottom:20px;
+    font-family: monospace;
+  }
 }

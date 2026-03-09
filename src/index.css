@@ -1,3 +1,81 @@
+/* ================= GLOBAL SITE BACKGROUND ================= */
+
+:root {
+  --bg-dark: #121212;
+  --text: #ffffff;
+  --text-muted: #b3b3b3;
+  --accent: #00ffd5;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #121212;
+  color: var(--text);
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ================= FORCE ALL SECTIONS SAME BACKGROUND ================= */
+
+section,
+.hero-section,
+.about-section,
+.tech-section,
+.timeline-section,
+.projects-section,
+.contact-section,
+footer {
+  background: #121212;
+}
+
+/* ================= DEFAULT TEXT COLORS ================= */
+
+p {
+  color: var(--text-muted);
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--text);
+}
+
+/* ================= LINKS ================= */
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* ================= CARDS ================= */
+
+.card,
+.about-card,
+.project-card,
+.tech-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+/* ================= HOVER EFFECT ================= */
+
+@media (hover: hover) {
+
+  .card:hover,
+  .about-card:hover,
+  .project-card:hover,
+  .tech-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    transition: all 0.3s ease;
+  }
+
+}
+
 /* =========================
    GLOBAL THEME — CYBER GLOW
 ========================= */

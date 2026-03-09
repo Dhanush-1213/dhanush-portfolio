@@ -73,7 +73,7 @@ export default function Timeline() {
         <motion.div className="milestone active" variants={item}>
           <div className="dot hollow"></div>
           <h3>Internship</h3>
-          <p>AI/ML Intern | PES University</p>
+          <p>Intern @RAPID | PES University</p>
         </motion.div>
 
       </motion.div>
