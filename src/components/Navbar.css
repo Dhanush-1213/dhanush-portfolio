@@ -8,7 +8,7 @@
   --navbar-scroll-bg: rgba(0, 0, 0, 0.85);
   --navbar-text-color: #000000;
   --navbar-hover-color: #000000;
-  --navbar-active-color: #00bfff;
+  --navbar-active-color: #212264;
   --navbar-indicator-color: #2a60a7;
 
   --hamburger-color: #1d1d1d;
@@ -17,7 +17,7 @@
   --navbar-brand-color: #000000;       /* brand color */
   --navbar-brand-hover-color: #ff4d6d; /* brand hover color */
 
-  --mobile-bg: #625050;
+  --mobile-bg: #abbcb8;
 }
 
 /* =============================== */

@@ -12,8 +12,8 @@
 /* ================= TIMELINE SECTION ================= */
 
 .timeline-section {
-  min-height: 50vh;
-  padding: 100px 10%;
+  min-height: 60vh;
+  padding: 90px 10%;
   background: var(--bg-dark);
   color: var(--text);
   display: flex;
