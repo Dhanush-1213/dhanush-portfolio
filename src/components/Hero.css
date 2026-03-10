@@ -171,7 +171,7 @@
   .hero-subtitle {
     font-size: 1.9rem;
     line-height: 1.4;
-    color: #f9cb14;
+    color: #ffd322;
 
     display: flex;
     flex-direction: column;
@@ -261,12 +261,8 @@
 }
 
 .hero-subtitle span:last-child {
-  color: #a855f7;
+  color: #ffd322;
 
-  text-shadow:
-    0 0 5px rgba(168,85,247,0.9),
-    0 0 10px rgba(168,85,247,0.6),
-    0 0 20px rgba(168,85,247,0.4);
 }
 
 /* Cursor animation */

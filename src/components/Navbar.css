@@ -8,7 +8,7 @@
   --navbar-scroll-bg: rgba(0, 0, 0, 0.85);
   --navbar-text-color: #000000;
   --navbar-hover-color: #000000;
-  --navbar-active-color: #212264;
+  --navbar-active-color: #3c5b65;
   --navbar-indicator-color: #2a60a7;
 
   --hamburger-color: #1d1d1d;
@@ -17,7 +17,7 @@
   --navbar-brand-color: #000000;       /* brand color */
   --navbar-brand-hover-color: #ff4d6d; /* brand hover color */
 
-  --mobile-bg: #abbcb8;
+  --mobile-bg: #646c6aef;
 }
 
 /* =============================== */
@@ -98,12 +98,12 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-decoration: none;
   color: var(--navbar-text-color);
   font-size: 0.95rem;
   font-weight: 500;
-  padding: 8px 9px;
+  padding: 16px 10px;
   transition: all 0.3s ease;
 }
 
@@ -118,10 +118,10 @@
 /* ACTIVE INDICATOR */
 .active-indicator {
   position: absolute;
-  bottom: -6px;
+  bottom: -4px;
   left: 0;
   width: 100%;
-  height: 2px;
+  height: 3px;
   background: var(--navbar-indicator-color);
   border-radius: 2px;
 }
