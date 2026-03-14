@@ -1,7 +1,7 @@
 /* ================= ROOT VARIABLES ================= */
 
 :root {
-  --bg-dark:#121212;
+  --bg-dark: #121212;
   --text: #ffffff;
   --text-muted: #b3b3b3;
   --accent: #00ffd5;
@@ -39,8 +39,10 @@ html, body {
 /* ================= TITLE ================= */
 
 .about-title {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2rem;
   font-weight: 700;
+  letter-spacing: -0.4px;
   margin-bottom: 25px;
   line-height: 1.2;
 }
@@ -51,7 +53,9 @@ html, body {
 .about-intro {
   max-width: 650px;
   margin-bottom: 40px;
+  font-family: "Inter", sans-serif;
   font-size: 1rem;
+  font-weight: 400;
   line-height: 1.7;
   color: var(--text-muted);
 }
@@ -86,8 +90,8 @@ html, body {
   padding: 18px;
   border-radius: 12px;
 
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(10px);
 
   transition: all 0.3s ease;
@@ -102,22 +106,26 @@ html, body {
     transform: translateY(-6px);
     border-color: var(--accent);
 
-    box-shadow: 
-      0 0 10px rgba(0,255,213,0.25),
-      0 0 20px rgba(0,255,213,0.15);
+    box-shadow:
+      0 0 10px rgba(0, 255, 213, 0.25),
+      0 0 20px rgba(0, 255, 213, 0.15);
   }
 
 }
 
 
 .about-card h3 {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1rem;
   font-weight: 600;
+  letter-spacing: 0.1px;
   margin-bottom: 8px;
 }
 
 .about-card p {
+  font-family: "Inter", sans-serif;
   font-size: 0.9rem;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -131,13 +139,17 @@ html, body {
 }
 
 .offline-section h3 {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1rem;
-  margin-bottom: 6px;
   font-weight: 600;
+  letter-spacing: 0.1px;
+  margin-bottom: 6px;
 }
 
 .offline-section p {
+  font-family: "Inter", sans-serif;
   font-size: 0.9rem;
+  font-weight: 400;
   color: var(--text-muted);
   line-height: 1.6;
 }

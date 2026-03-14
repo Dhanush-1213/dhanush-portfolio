@@ -1,31 +1,16 @@
 import { motion } from "framer-motion";
 import { TypeAnimation } from "react-type-animation";
-import { useEffect, useState } from "react";
 import "./Hero.css";
 
 export default function Hero() {
-
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
         staggerChildren: 0.25,
-        delayChildren: 0.3
-      }
-    }
+        delayChildren: 0.3,
+      },
+    },
   };
 
   const fadeInUp = {
@@ -35,9 +20,9 @@ export default function Hero() {
       y: 0,
       transition: {
         duration: 0.8,
-        ease: "easeOut"
-      }
-    }
+        ease: "easeOut",
+      },
+    },
   };
 
   const fadeInRight = {
@@ -48,9 +33,9 @@ export default function Hero() {
       scale: 1,
       transition: {
         duration: 1,
-        ease: "easeOut"
-      }
-    }
+        ease: "easeOut",
+      },
+    },
   };
 
   return (
@@ -61,20 +46,13 @@ export default function Hero() {
       whileInView="visible"
       viewport={{ once: true, amount: 0.4 }}
     >
-
-      <motion.div
-        className="hero-container"
-        variants={containerVariants}
-      >
-
+      <motion.div className="hero-container" variants={containerVariants}>
         {/* LEFT SIDE */}
         <motion.div className="hero-left" variants={fadeInUp}>
-
           <motion.p className="code-line" variants={fadeInUp}>
             System.out.println("Hello, World!");
           </motion.p>
 
-          {/* MOBILE TAGLINE */}
           <motion.p className="hero-powered" variants={fadeInUp}>
             Just me, dark mode, and questionable commits..
           </motion.p>
@@ -85,7 +63,6 @@ export default function Hero() {
 
           <motion.p className="hero-subtitle" variants={fadeInUp}>
             <span className="static-text">I build&nbsp;</span>
-
             <TypeAnimation
               sequence={[
                 "moody algorithms",
@@ -100,8 +77,9 @@ export default function Hero() {
               wrapper="span"
               cursor={true}
               repeat={Infinity}
-              speed={40}
-              deletionSpeed={25}
+              speed={35}
+              deletionSpeed={20}
+              className="typewriter-text"
               style={{ display: "inline-block" }}
             />
           </motion.p>
@@ -127,12 +105,10 @@ export default function Hero() {
               View Source
             </a>
           </motion.div>
-
         </motion.div>
 
         {/* RIGHT SIDE */}
         <motion.div className="hero-right" variants={fadeInRight}>
-
           <motion.img
             src="/hero-laptop.webp"
             alt="Coding setup"
@@ -141,14 +117,11 @@ export default function Hero() {
             transition={{
               duration: 4,
               repeat: Infinity,
-              ease: "easeInOut"
+              ease: "easeInOut",
             }}
           />
-
         </motion.div>
-
       </motion.div>
-
     </motion.section>
   );
 }

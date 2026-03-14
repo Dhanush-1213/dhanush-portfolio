@@ -1,3 +1,8 @@
+/* ===== GOOGLE FONTS IMPORT ===== */
+/* Add this to your HTML <head>:
+   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+*/
+
 /* ===== HERO SECTION ===== */
 
 .hero-section {
@@ -26,13 +31,19 @@
 
 .code-line {
   font-family: "Courier New", monospace;
+  font-weight: 400;
+  letter-spacing: 0.5px;
   color: #9e9b9b;
   margin-bottom: 1.5rem;
 }
 
 .hero-title {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 3.2rem;
   margin-bottom: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
 }
 
 .accent {
@@ -41,10 +52,11 @@
 
 .hero-subtitle {
   position: relative;
+  font-family: "Courier New", monospace;
   font-size: 2.2rem;
   margin: 1rem 0;
   line-height: 1.6;
-  font-weight: 400;
+  font-weight: 600;
   color: #becc23;
   letter-spacing: 0.8px;
 }
@@ -63,15 +75,21 @@
 .hero-energy {
   margin: 1.5rem 0;
   line-height: 1.8;
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.5rem;
   color: #cccccc;
+  font-weight: 500;
+  letter-spacing: 0.2px;
 }
 
 .hero-tagline {
   margin: 1.5rem 0;
   line-height: 1.9;
+  font-family: "Inter", sans-serif;
   font-size: 1.05rem;
   color: #aaaaaa;
+  font-weight: 400;
+  letter-spacing: 0.1px;
 }
 
 /* Buttons */
@@ -86,7 +104,10 @@
 .btn-outline {
   padding: 0.8rem 1.5rem;
   border-radius: 8px;
-  font-weight: bold;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
   text-decoration: none;
   transition: all 0.3s ease;
 }
@@ -125,9 +146,7 @@
   max-width: 400px;
   border-radius: 12px;
   object-fit: cover;
-
   border: 2px solid rgba(255, 255, 255, 0.15);
-
   transform: translateX(-30px);
   transition: 0.3s ease;
 }
@@ -136,10 +155,53 @@
   transform: translateX(-20px) scale(1.03);
 }
 
+/* Highlight both static and typing text */
+.static-text,
+.typewriter-text {
+  display: inline-block;
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.hero-subtitle span:last-child {
+  color: #ffd322;
+}
+
+/* Cursor animation */
+
+.react-type-animation-cursor {
+  color: var(--accent);
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Accent gradient */
+.accent {
+  background: linear-gradient(90deg, #3090e4, #ffffff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Mobile helpers */
+
+.mobile-only {
+  display: none;
+}
+
+.hero-powered {
+  display: none;
+}
+
 /* ===== RESPONSIVE ===== */
 
 @media (max-width: 992px) {
-
   .hero-container {
     flex-direction: column;
     text-align: center;
@@ -172,24 +234,23 @@
     font-size: 1.9rem;
     line-height: 1.4;
     color: #ffd322;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     text-align: center;
     gap: 6px;
   }
 
   .hero-subtitle .static-text {
     display: block;
-    font-weight: 500;
-    letter-spacing: 0.5px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
   }
 
-  .hero-subtitle .type-text {
+  .hero-subtitle .typewriter-text {
     font-weight: 600;
+    letter-spacing: 0.1px;
   }
 
   .hero-energy {
@@ -226,14 +287,6 @@
   }
 
   .hero-section {
-    padding: 2rem 4%;
-  }
-}
-
-/* ===== HERO SECTION MOBILE ===== */
-
-@media (max-width: 992px) {
-  .hero-section {
     min-height: 100vh;
     padding: 2rem 4%;
     display: flex;
@@ -243,66 +296,23 @@
   }
 }
 
-/* Line break control */
-
-.mobile-break {
-  display: none;
-}
-
 @media (max-width: 768px) {
   .mobile-break {
     display: block;
   }
-}
 
-.hero-subtitle {
-  font-family: "Courier New", monospace;
-  letter-spacing: 0.6px;
-}
-
-.hero-subtitle span:last-child {
-  color: #ffd322;
-
-}
-
-/* Cursor animation */
-
-.react-type-animation-cursor {
-  color: var(--accent);
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-/* Accent gradient */
-.accent {
-  background: linear-gradient(90deg, #3090e4, #ffffff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent; /* fallback for browsers that don't support -webkit-text-fill-color */
-}
-
-/* Mobile helpers */
-
-.mobile-only {
-  display: none;
-}
-
-.hero-powered {
-  display: none;
-}
-
-@media (max-width:768px){
-
-  .hero-powered{
-    display:block;
-    font-size:12px;
-    opacity:0.6;
-    margin-bottom:20px;
-    font-family: monospace;
+  .hero-powered {
+    display: block;
+    font-size: 12px;
+    font-family: "Courier New", monospace;
+    font-weight: 400;
+    opacity: 0.6;
+    margin-bottom: 20px;
   }
+}
 
+/* Line break control */
+
+.mobile-break {
+  display: none;
 }

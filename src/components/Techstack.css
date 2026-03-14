@@ -1,5 +1,3 @@
-
-
 :root {
   --accent: #5ba7c1;
 }
@@ -16,8 +14,10 @@
 }
 
 .section-title {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 2rem;
   font-weight: 700;
+  letter-spacing: -0.4px;
   margin-bottom: 2rem;
   color: #ebdfdf;
   text-align: center;
@@ -40,11 +40,12 @@
 }
 
 .tech-category h3 {
+  font-family: "Space Grotesk", sans-serif;
   font-size: 1.2rem;
-  margin-bottom: 1rem;
-  color: var(--accent);
   font-weight: 500;
   letter-spacing: 1px;
+  margin-bottom: 1rem;
+  color: var(--accent);
   position: relative;
 }
 
@@ -52,7 +53,7 @@
 .tech-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 2.0rem;
   justify-content: center;
 }
 
@@ -60,8 +61,8 @@
 /* PEBBLE ICONS */
 /* ============================= */
 .tech-row img {
-  width: 45px;
-  height: 45px;
+  width: 40px;
+  height: 40px;
   padding: 6px;
 
   /* Pebble shape */
@@ -115,8 +116,8 @@
   }
 
   .tech-row img {
-    width: 40px;
-    height: 40px;
+    width: 45px;
+    height: 45px;
   }
 }
 
